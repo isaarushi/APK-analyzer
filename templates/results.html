@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Security Analysis Results</h1>
+            <p>Analysis for: {{ filename }}</p>
+            <a href="{{ url_for('index') }}" class="back-btn">← Analyze Another APK</a>
+        </header>
+        
+        <main>
+            <div class="risk-score-section">
+                <div class="risk-score-card">
+                    <h2>Risk Score</h2>
+                    <div class="risk-score {{ 'high' if results.risk_score > 70 else 'medium' if results.risk_score > 40 else 'low' }}">
+                        {{ results.risk_score }}/100
+                    </div>
+                    <div class="risk-level">
+                        {% if results.risk_score > 70 %}
+                            High Risk
+                        {% elif results.risk_score > 40 %}
+                            Medium Risk
+                        {% else %}
+                            Low Risk
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>📱 File Information</h3>
+                    <div class="info-grid">
+                        <div><strong>Size:</strong> {{ results.file_info.size_mb }} MB</div>
+                        <div><strong>Files:</strong> {{ results.file_info.files_count }}</div>
+                        <div><strong>Native Libs:</strong> {{ 'Yes' if results.file_info.has_native_libs else 'No' }}</div>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>🔐 Permissions Analysis</h3>
+                    <div class="permissions-summary">
+                        <p><strong>Dangerous Permissions:</strong> {{ results.permissions.total_permissions }}</p>
+                        {% if results.permissions.dangerous_permissions %}
+                            <ul class="permission-list">
+                                {% for perm in results.permissions.dangerous_permissions %}
+                                    <li>{{ perm }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>⚠️ Security Issues</h3>
+                    {% if results.security_issues %}
+                        {% for issue in results.security_issues %}
+                            <div class="security-issue {{ issue.severity.lower() }}">
+                                <strong>{{ issue.severity }}:</strong> {{ issue.issue }}<br>
+                                <small>{{ issue.description }}</small>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="no-issues">No major security issues detected</p>
+                    {% endif %}
+                </div>
+                
+                <div class="result-card">
+                    <h3>🔍 Hardcoded Secrets</h3>
+                    {% if results.hardcoded_secrets %}
+                        {% for secret in results.hardcoded_secrets %}
+                            <div class="secret-item">
+                                <strong>{{ secret.type }}:</strong> {{ secret.value }}<br>
+                                <small>Found in: {{ secret.file }}</small>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="no-issues">No hardcoded secrets detected</p>
+                    {% endif %}
+                </div>
+                
+                <div class="result-card">
+                    <h3>🌐 Network Security</h3>
+                    {% if results.network_security %}
+                        {% for issue in results.network_security %}
+                            <div class="network-issue {{ issue.severity.lower() }}">
+                                <strong>{{ issue.severity }}:</strong> {{ issue.issue }}<br>
+                                <small>{{ issue.description }}</small>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="no-issues">No network security issues detected</p>
+                    {% endif %}
+                </div>
+                
+                <div class="result-card recommendations">
+                    <h3>💡 Recommendations</h3>
+                    <ul>
+                        {% for rec in results.recommendations %}
+                            <li>{{ rec }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

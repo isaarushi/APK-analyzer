@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Security Assessment Framework</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔒 Mobile Security Assessment Framework</h1>
+            <p>Analyze Android APK files for security vulnerabilities and privacy risks</p>
+        </header>
+        
+        <main>
+            <div class="upload-section">
+                <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="file" name="file" accept=".apk" required>
+                        <label for="file">Choose APK File</label>
+                    </div>
+                    <button type="submit" class="analyze-btn">Analyze APK</button>
+                </form>
+            </div>
+            
+            <div class="features">
+                <h2>Security Analysis Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>🛡️ Permission Analysis</h3>
+                        <p>Analyze app permissions and identify potentially dangerous combinations</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔍 Secret Detection</h3>
+                        <p>Scan for hardcoded API keys, passwords, and sensitive information</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🌐 Network Security</h3>
+                        <p>Check for insecure network configurations and HTTP usage</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>⚠️ Security Issues</h3>
+                        <p>Identify common security vulnerabilities and misconfigurations</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <div class="alert">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
